@@ -22,23 +22,26 @@ h3{display:inline-block;margin:0 0 0 10px;font-size:21px;vertical-align:middle}
 
 .now{display:flex;align-items:center;gap:6px;margin-top:8px}
 .now button{border:0;border-radius:10px;background:#3a3c42;color:#fff;font-size:18px;font-weight:800;padding:8px 12px;cursor:pointer}
-.now .sec{flex:1;text-align:left;background:#fff;color:#1b1c1f;font-size:15px;padding:8px 10px;line-height:1.25;min-width:0}
+.now .sec{flex:1;text-align:left;background:#fff;color:#1b1c1f;font-size:15px;padding:7px 10px;line-height:1.25;min-width:0}
 .now .sec small{display:block;color:#e6007e;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
-.secs{display:none;background:#fff;color:#1b1c1f;border-radius:12px;margin-top:6px;max-height:45vh;overflow:auto;padding:4px}
+.secs{display:none;background:#fff;color:#1b1c1f;border-radius:12px;margin-top:6px;max-height:50vh;overflow:auto;padding:4px}
 .secs.on{display:block}
 .secs b{display:block;padding:8px 8px 2px;color:#e6007e;font-size:13px;text-transform:uppercase}
 .secs button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 8px;font-size:15px;border-radius:8px;cursor:pointer;color:#1b1c1f}
 .secs button.cur{background:#ffe100;font-weight:800}
-.sub{margin-top:8px;background:#000;border-radius:12px;padding:10px 12px;min-height:4.4em;font-size:18px;line-height:1.35;font-weight:600;color:#fff}
-.sub.off{display:none}
-.sub .w{color:#ffe100}
-.opts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.opts button{border:0;border-radius:8px;background:#3a3c42;color:#fff;font-size:13px;font-weight:700;padding:6px 10px;cursor:pointer}
+.opts{display:flex;gap:6px;margin-top:6px;align-items:center}
+.opts button{border:0;border-radius:8px;background:#3a3c42;color:#fff;font-size:13px;font-weight:700;padding:6px 8px;cursor:pointer;white-space:nowrap}
 .opts button.on{background:#00a3e0}
 .opts .fs{display:flex;gap:4px;margin-left:auto}
-.opts .fs button{font-size:16px;font-weight:900;min-width:44px;background:#fff;color:#1b1c1f}
+.opts .fs button{font-size:16px;font-weight:900;min-width:38px;padding:6px 4px;background:#fff;color:#1b1c1f}
 .opts .fs button:disabled{opacity:.35}
-.top.big h1,.top.big .hint{display:none}
+.top.big h1{display:none}
+.top.big .opts .lbl{display:none}
+.top.big .opts button{font-size:17px;padding:6px 11px}
+.sub{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:780px;margin:auto;background:#000;color:#fff;border-radius:14px 14px 0 0;box-shadow:0 -2px 10px #0005;padding:10px 14px;font-size:18px;line-height:1.3;font-weight:600;height:calc(3.9em + 20px);display:flex;align-items:center;overflow:hidden}
+.sub.off{display:none}
+.sub .w{color:#ffe100}
+.box img,.box svg.fig{max-height:max(170px,var(--free,80vh))}
 nav a.hot{background:#e6007e;color:#fff;outline:3px solid #fff}
 .card.hot{outline:4px solid #e6007e}
 </style></head><body>
@@ -48,11 +51,10 @@ nav a.hot{background:#e6007e;color:#fff;outline:3px solid #fff}
 <audio id="a1" controls preload="metadata" src="cast-1.mp3"></audio><audio id="a2" controls preload="metadata" src="cast-2.mp3" style="display:none"></audio>
 <div class="now"><button id="prevS" aria-label="předchozí oddíl">◀</button><button class="sec" id="secBtn" aria-label="seznam oddílů"><small id="secNo"></small><span id="secName"></span> ▾</button><button id="nextS" aria-label="další oddíl">▶</button></div>
 <div class="secs" id="secList"></div>
-<div class="sub" id="sub">▶ Pusť nahrávku. Tady uvidíš, co se právě říká.</div>
-<div class="opts"><button id="oSub" class="on">💬 Titulky</button><button id="oRep">↺ Zopakuj větu</button><button id="oImg" class="on">🖼 Obrázky samy</button><span class="fs"><button id="fsM" aria-label="menší titulky">A−</button><button id="fsP" aria-label="větší titulky">A+</button></span></div>
+<div class="opts"><button id="oSub" class="on" aria-label="titulky">💬<span class="lbl"> Titulky</span></button><button id="oRep" aria-label="zopakuj větu">↺<span class="lbl"> Znovu</span></button><button id="oImg" class="on" aria-label="obrázky samy">🖼<span class="lbl"> Obrázky</span></button><span class="fs"><button id="fsM" aria-label="menší titulky">A−</button><button id="fsP" aria-label="větší titulky">A+</button></span></div>
 <nav id="n1"><a href="#o1">1</a><a href="#o2">2</a><a href="#o3">3</a><a href="#o4">4</a><a href="#o5">5</a><a href="#o6">6</a><a href="#o7">7</a></nav><nav id="n2" style="display:none"><a href="#o8">8</a><a href="#o9">9</a><a href="#o10">10</a><a href="#o11">11</a><a href="#o12">12</a><a href="#o13">13</a><a href="#o14">14</a><a href="#o15">15</a><a href="#o16">16</a><a href="#o17">17</a><a href="#o18">18</a></nav></div>
 <main>
-<div class="hint">▶ <b>Pusť nahrávku.</b> Nahoře čteš <b>titulky</b>. Obrázek se ukáže <b>sám</b>. ◀ ▶ = <b>další oddíl</b>.</div>
+<div class="hint">▶ <b>Pusť nahrávku.</b> Dole čteš <b>titulky</b>. Obrázek se ukáže <b>sám</b>. ◀ ▶ = <b>další oddíl</b>.</div>
 <div class="part on" id="p1"><section class="card" id="o1"><div class="num">1</div><h3>Vývoj písmene A</h3><div class="box"><div style="overflow-x:auto"><svg class="fig" style="min-width:620px" viewBox="0 0 640 190" role="img" aria-label="Vývoj písmene A od hlavy býka po latinské A" style="fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-dasharray:none;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;fill-opacity:1;stroke-opacity:1;font-family:Inter, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:16px;font-weight:400;font-style:normal;letter-spacing:normal;text-anchor:start;dominant-baseline:auto;color:rgb(27, 28, 31);mix-blend-mode:normal;isolation:auto;">
       <g font-size="13" fill="currentColor" style="fill:rgb(93, 96, 104);stroke:none;stroke-width:1px;stroke-dasharray:none;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;fill-opacity:1;stroke-opacity:1;font-family:Inter, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif;font-size:13px;font-weight:400;font-style:normal;letter-spacing:normal;text-anchor:middle;dominant-baseline:auto;color:rgb(93, 96, 104);mix-blend-mode:normal;isolation:auto;" text-anchor="middle">
         <text x="80" y="178" style="fill:rgb(93, 96, 104);stroke:none;stroke-width:1px;stroke-dasharray:none;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;fill-opacity:1;stroke-opacity:1;font-family:Inter, system-ui, sans-serif;font-size:13px;font-weight:400;font-style:normal;letter-spacing:normal;text-anchor:middle;dominant-baseline:auto;color:rgb(93, 96, 104);mix-blend-mode:normal;isolation:auto;">obrázek: hlava býka</text><text x="240" y="178" style="fill:rgb(93, 96, 104);stroke:none;stroke-width:1px;stroke-dasharray:none;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;fill-opacity:1;stroke-opacity:1;font-family:Inter, system-ui, sans-serif;font-size:13px;font-weight:400;font-style:normal;letter-spacing:normal;text-anchor:middle;dominant-baseline:auto;color:rgb(93, 96, 104);mix-blend-mode:normal;isolation:auto;">fénické „alef“</text><text x="400" y="178" style="fill:rgb(93, 96, 104);stroke:none;stroke-width:1px;stroke-dasharray:none;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;fill-opacity:1;stroke-opacity:1;font-family:Inter, system-ui, sans-serif;font-size:13px;font-weight:400;font-style:normal;letter-spacing:normal;text-anchor:middle;dominant-baseline:auto;color:rgb(93, 96, 104);mix-blend-mode:normal;isolation:auto;">řecké „alfa“</text><text x="560" y="178" style="fill:rgb(93, 96, 104);stroke:none;stroke-width:1px;stroke-dasharray:none;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;fill-opacity:1;stroke-opacity:1;font-family:Inter, system-ui, sans-serif;font-size:13px;font-weight:400;font-style:normal;letter-spacing:normal;text-anchor:middle;dominant-baseline:auto;color:rgb(93, 96, 104);mix-blend-mode:normal;isolation:auto;">latinské A</text>
@@ -178,6 +180,7 @@ nav a.hot{background:#e6007e;color:#fff;outline:3px solid #fff}
 <text x="240" y="40" font-size="10.5" font-weight="600" text-anchor="middle" fill="#5d6068" style="fill:rgb(93, 96, 104);stroke:none;stroke-width:1px;stroke-dasharray:none;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;fill-opacity:1;stroke-opacity:1;font-family:system-ui, sans-serif;font-size:10.5px;font-weight:600;font-style:normal;letter-spacing:normal;text-anchor:middle;dominant-baseline:auto;color:rgb(27, 28, 31);mix-blend-mode:normal;isolation:auto;">voda pohání stroje a je potřeba do papírenské kaše</text>
 </svg></div></div></section></div>
 </main>
+<div class="sub" id="sub"></div>
 <script>
 function showPart(n){
  for(const i of [1,2]){
@@ -193,59 +196,84 @@ document.getElementById('a1').addEventListener('ended',()=>{showPart(2);});
 </script><script>
 (function(){
 const D=[{"s":[[0.11,1.42,"Téma číslo jedna.",null],[2.01,3.33,"Písmo a papír.",null],[3.91,6.85,"Část první: písmo a jeho měření.",null],[7.68,13.73,"U zkoušky můžeš začít takto: Písmo je soustava znaků, kterými zapisujeme řeč.",null],[14.25,19.91,"Díky písmu můžeme informace uchovat a předat je dalším lidem i dalším generacím.",null],[20.7,23.8,"Tahle otázka vypadá jako dvě různá témata.",null],[24.39,25.71,"Písmo a papír.",null],[26.25,28.45,"Ve skutečnosti je to jeden příběh.",null],[29.18,30.87,"Příběh zapsaného slova.",null],[31.39,35.09,"Lidé vymysleli písmo, aby si informace zapamatovali.",null],[35.67,41.22,"Psali do kamene, do hlíny, na papyrus, na pergamen a nakonec na papír.",null],[41.81,45.87,"V této části se naučíš, co je písmo a jak se měří.",null],[46.41,50.92,"Ve druhé části se naučíš, co je papír a jak se vyráběl.",null],[51.72,53.54,"Proč je písmo důležité?",null],[54.07,55.96,"Lidská paměť zapomíná.",null],[56.5,57.91,"Zápis zůstane.",null],[58.45,62.45,"Díky písmu víme, jak žili staří Egypťané nebo Římané.",null],[63.01,69.21,"Písmem se zapisovaly zákony, obchodní smlouvy, náboženské texty i vědecké poznatky.",null],[69.76,74.23,"Pro nás grafiky je písmo hlavní nosič informace v každé tiskovině.",null],[74.77,77.02,"Písmo musí být dobře čitelné.",null],[77.56,79.38,"Ale má i výtvarnou funkci.",null],[79.92,81.61,"Má být také hezké.",null],[82.39,83.6,"Teď vývoj písma.",null],[84.14,86.36,"Nejdřív bylo obrázkové písmo.",null],[86.89,88.64,"Obrázek znamenal věc.",null],[89.15,91.12,"Slunce, býk nebo ryba.",null],[91.75,97.69,"Kolem roku tři tisíce dvě stě před naším letopočtem vzniklo v Mezopotámii klínové písmo.",null],[98.23,101.73,"Sumerové ho vtlačovali rydlem do vlhké hliněné destičky.",null],[102.27,105.1,"Ve stejné době vznikly v Egyptě hieroglyfy.",null],[105.86,108.2,"Velký zlom přinesli Féničané.",null],[108.84,113.79,"Kolem roku tisíc padesát před naším letopočtem vymysleli hláskové písmo.",null],[114.32,116.31,"Mělo jen dvacet dva znaků.",null],[116.86,119.14,"Jeden znak znamenal jednu hlásku.",null],[119.69,123.89,"Místo stovek obrázků stačilo naučit se dvacet dva znaků.",null],[124.44,129.11,"Psát se tak mohl naučit i obchodník, ne jen kněz nebo písař.",null],[129.6,131.94,"Řekové potom přidali samohlásky.",null],[132.47,134.99,"Jejich první písmena byla alfa a beta.",null],[135.52,137.32,"Z toho máme slovo abeceda.",null],[137.88,140.54,"Přes Etrusky a Římany vznikla latinka.",null],[141.07,144.31,"Latinka je dnes nejrozšířenější písmo světa.",null],[145.1,147.55,"Podívej se na obrázek číslo jedna.",1],[148.09,150.3,"Vidíš, jak vzniklo písmeno A.",null],[150.3,152.82,"Na začátku to byla hlava býka s rohy.",null],[153.38,155.46,"Féničané ho kreslili naležato.",null],[155.99,157.76,"Řekové ho postavili na nohy.",null],[158.27,159.95,"Římané mu přidali patky.",null],[160.7,163.01,"I latinka se během staletí měnila.",null],[163.51,167.66,"Římská kapitála měla jen velká písmena a tesala se do kamene.",null],[168.17,171.71,"Unciála byla oblá a psala se brkem na pergamen.",null],[172.27,175.96,"Karolínská minuskule přinesla pravidelná malá písmena.",null],[176.53,179.96,"Potom přišlo gotické písmo s úzkými lomenými tahy.",null],[180.49,182.62,"Tímto písmem tiskl Gutenberg.",null],[183.29,187.08,"V renesanci vzniklo humanistické písmo a z něj antikva.",null],[187.58,192.08,"A v devatenáctém století přišlo bezpatkové písmo, grotesk.",null],[192.95,200.64,"Johannes Gutenberg vynalezl kolem roku tisíc čtyři sta padesát v německé Mohuči knihtisk z pohyblivých kovových liter.",null],[201.2,204.16,"Každé písmeno bylo samostatná kovová litera.",null],[204.68,208.78,"Litery se skládaly do řádků a po tisku se daly použít znovu.",null],[209.29,212.7,"Nejslavnější je jeho dvaačtyřicetiřádková Bible.",null],[213.24,215.64,"Knihy se už nemusely opisovat ručně.",null],[216.17,218.11,"Vzdělání se rychle šířilo.",null],[218.89,220.53,"Teď konstrukce písma.",null],[221.06,223.45,"Podívej se na obrázek číslo dvě.",2],[223.97,225.41,"To je písmová osnova.",null],[225.95,229.34,"Písmena v řádku sedí na pěti pomyslných linkách.",null],[229.98,231.36,"Půjdeme shora dolů.",null],[231.91,233.72,"Nahoře je akcentová linie.",null],[234.26,237.49,"Tam sahají čárky a háčky nad velkými písmeny.",null],[238.01,239.81,"Pod ní je horní dotažnice.",null],[240.33,246.56,"Tam sahají velká písmena a horní výběžky malých písmen, například u písmene bé nebo dé.",null],[247.16,248.65,"Pak je střední výška.",null],[249.2,253.9,"To je výška malých písmen bez výběžků, třeba á, iks nebo en.",null],[254.47,255.62,"Pak je účaří.",null],[256.15,257.99,"Na účaří písmena stojí.",null],[258.59,260.64,"Úplně dole je dolní dotažnice.",null],[261.17,266.4,"Tam sahají spodní výběžky, například u písmene gé, pé nebo ypsilon.",null],[267.19,269.43,"Na obrázku jsou čtyři písmena.",null],[269.97,271.76,"První písmeno je verzálka.",null],[272.28,274.18,"Verzálka je velké písmeno.",null],[274.71,277.39,"Druhé a čtvrté písmeno je minuska.",null],[277.93,279.58,"Minuska je malé písmeno.",null],[280.13,282.15,"Třetí písmeno je kapitálka.",null],[282.74,287.76,"Kapitálka má tvar velkého písmene, ale je vysoká jen jako malá písmena.",null],[288.29,290.07,"Ještě tři důležité pojmy.",null],[290.58,292.97,"Dřík je hlavní svislý tah písmene.",null],[293.51,295.45,"Kuželka je výška kovové litery.",null],[295.99,297.81,"Proklad je mezera mezi řádky.",null],[298.61,302.53,"Teď pojmy, které budeš potřebovat i v písemné zkoušce.",null],[303.05,306.6,"Druh písma je konkrétní písmo s vlastním jménem.",null],[307.14,309.19,"Například Garamond nebo Bodoni.",null],[309.72,312.61,"Tato písma mají jméno podle svých autorů.",null],[313.15,316.47,"Řez písma je kresebná verze jednoho druhu písma.",null],[316.98,319.4,"Základní řez se jmenuje regulár.",null],[319.94,328.71,"Vyznačovací řezy jsou kurzíva, polotučné písmo, tučné písmo, velmi tučné písmo, tučná kurzíva a kapitálky.",null],[329.24,333.6,"Písmová rodina je jeden druh písma ve všech řezech a ve všech velikostech.",null],[334.29,337.32,"Klasifikační skupina dělí písma podle kresby.",null],[337.91,341.96,"Podle serifů, podle stínování a podle tvaru oblouků.",null],[342.52,344.92,"Klasifikačních skupin je jedenáct.",null],[345.81,348.15,"Podívej se na obrázek číslo tři.",3],[348.67,351.11,"Vidíš pět druhů písma podle tvaru.",null],[351.67,354.37,"Patkové písmo má na konci tahů patky.",null],[354.88,359.18,"Dobře se čte v delším textu, proto se používá v knihách.",null],[359.79,361.89,"Bezpatkové písmo nemá patky.",null],[362.43,364.87,"Hodí se na plakáty a na obrazovky.",null],[365.4,368.71,"Kaligrafické písmo napodobuje ruční psaní perem.",null],[369.28,373.11,"Písmo psacího stroje má všechna písmena stejně široká.",null],[373.63,375.47,"Lomené písmo je gotické.",null],[376.28,378.82,"Podívej se na obrázek číslo čtyři.",4],[379.35,381.53,"Serif je zakončení tahu písmene.",null],[382.07,385.72,"Serif může být příčný, svislý nebo klínový.",null],[386.25,388.12,"Serify vedou oko po řádku.",null],[388.67,390.9,"Proto se patkové písmo dobře čte.",null],[391.69,393.98,"Podívej se na obrázek číslo pět.",5],[394.67,396.48,"To je osa stínování.",null],[397.09,402.65,"Stínování znamená, že některé tahy písmene jsou silnější a jiné tenčí.",null],[403.17,405.92,"Renesanční písma mají osu šikmou.",null],[406.45,409.39,"Vznikla totiž psaním šikmo drženým perem.",null],[409.95,412.72,"Klasicistní písma mají osu svislou.",null],[413.25,415.67,"Kreslila se pravítkem a kružítkem.",null],[416.23,418.25,"Grotesk stínování nemá.",null],[418.82,420.91,"Všechny tahy jsou stejně silné.",null],[421.71,424.59,"Teď už snadno porovnáš antikvu a grotesk.",null],[425.21,427.88,"Antikva má serify a má stínování.",null],[428.43,430.15,"Používá se v knihách.",null],[430.78,433.58,"Grotesk nemá serify ani stínování.",null],[434.14,439.69,"Používá se v novinách, v časopisech, na plakátech a na obrazovkách.",null],[440.57,443.36,"Na závěr této části měření písma.",null],[443.89,445.68,"Písmo neměříme v milimetrech.",null],[446.37,448.49,"Milimetr je na písmo moc hrubý.",null],[449.03,451.96,"Používáme typografickou měrnou soustavu.",null],[452.52,453.99,"Jejím základem je bod.",null],[454.97,457.24,"V Evropě vznikl Didotův systém.",null],[457.78,462.23,"Zdokonalil ho Francouz Didot v roce tisíc sedm set sedmdesát pět.",null],[462.91,464.89,"Jednotkou je typografický bod.",null],[465.56,469.19,"Jeden bod měří nula celá tři sedm pět devět milimetru.",null],[469.72,471.89,"Dvanáct bodů je jedno cicero.",null],[472.43,475.91,"Dva tisíce šest set šedesát bodů je jeden metr.",null],[476.76,479.9,"V Anglii a v Americe se používá systém pica.",null],[480.46,481.49,"Čte se pajka.",null],[482.02,483.33,"Jednotkou je point.",null],[483.99,487.89,"Jeden point měří nula celá tři sta padesát tři milimetru.",null],[488.42,490.62,"Dvanáct pointů je jedna pica.",null],[491.14,493.99,"Jeden palec má sedmdesát dva pointů.",null],[494.54,499.63,"Systém pica používají všechny grafické programy, například In dyzajn.",null],[500.43,502.94,"Podívej se na obrázek číslo šest.",6],[503.57,505.39,"Vidíš zvětšené pravítko.",null],[505.93,508.49,"Šest cicer je delší než šest pic.",null],[509.0,511.42,"Bod je totiž o trochu větší než point.",null],[512.33,514.93,"Podívej se na obrázek číslo sedm.",7],[515.43,519.53,"Odstavcová zarážka je odsazení prvního řádku odstavce.",null],[520.05,522.09,"Je velká jako jeden čtverčík.",null],[522.81,527.81,"Čtverčík je čtverec, jehož strana je stejně velká jako velikost písma.",null],[528.36,531.93,"Proklad je vzdálenost řádků od účaří k účaří.",null],[532.44,536.16,"Obvykle je proklad velikost písma krát jedna celá dva.",null],[536.67,540.73,"Například desetibodové písmo má proklad dvanáct bodů.",null],[541.25,543.92,"Zapisujeme to jako deset lomeno dvanáct.",null],[544.8,546.56,"Tady končí první část.",null],[547.19,553.33,"Ve druhé části se dozvíš, na co lidé psali před papírem a jak se papír vyráběl.",null]],"k":[[0,"Úvod – co je písmo"],[13,"Proč je písmo důležité"],[22,"Vývoj písma"],[54,"Gutenberg a knihtisk"],[60,"Konstrukce písma – písmová osnova"],[86,"Druh, řez a rodina písma"],[97,"Patky, serify a stínování"],[125,"Měření písma"]]},{"s":[[0.11,1.42,"Téma číslo jedna.",null],[2.01,3.33,"Písmo a papír.",null],[3.91,7.43,"Část druhá: předchůdci papíru a papír.",null],[8.22,11.81,"Než vznikl papír, lidé psali na jiné materiály.",null],[12.37,17.07,"Každý nový materiál byl lehčí a praktičtější než ten předchozí.",null],[17.64,24.27,"Pořadí bylo takové: kámen, hliněné destičky, papyrus, pergamen a papír.",null],[25.06,27.61,"Podívej se na obrázek číslo osm.",8],[28.13,31.0,"To je kamenná stéla s Chammurapiho zákoníkem.",null],[31.55,33.61,"Do kamene se tesalo od pravěku.",null],[34.17,35.92,"Kámen vydrží tisíce let.",null],[36.59,40.93,"Ale je těžký, nedá se přenášet a tesání trvá dlouho.",null],[41.7,44.09,"Podívej se na obrázek číslo devět.",9],[44.78,46.28,"To je hliněná destička.",null],[46.82,50.33,"Hliněné destičky se používaly ve staré Mezopotámii.",null],[50.87,54.09,"Do vlhké hlíny se rydlem vtlačovalo klínové písmo.",null],[54.62,57.29,"Pak se destička usušila nebo vypálila.",null],[58.07,60.52,"Podívej se na obrázek číslo deset.",10],[61.2,63.39,"To je rostlina šachor papyrodárný.",null],[63.96,68.37,"Roste v egyptských mokřinách a je vysoká čtyři až pět metrů.",null],[68.92,75.2,"Z ní se v Egyptě asi od roku dva tisíce pět set před naším letopočtem vyráběl papyrus.",null],[75.96,78.71,"Podívej se na obrázek číslo jedenáct.",11],[79.35,81.25,"Takhle se papyrus vyráběl.",null],[81.78,84.6,"Dřeň stonku se nařezala na tenké proužky.",null],[85.14,89.32,"Proužky se položily vedle sebe a druhá vrstva se položila napříč.",null],[89.82,92.6,"Obě vrstvy se vytloukly paličkou a vylisovaly.",null],[93.15,95.08,"Šťáva z rostliny je slepila.",null],[95.59,97.71,"List se usušil a vyhladil.",null],[98.23,100.98,"Listy se lepily za sebe do dlouhých svitků.",null],[101.57,104.97,"Psalo se seříznutým rákosem a jen na jednu stranu.",null],[105.56,106.8,"Papyrus byl levný.",null],[107.36,109.16,"Ve vlhku se ale rozpadal.",null],[109.95,112.65,"Podívej se na obrázek číslo dvanáct.",12],[113.29,115.11,"To je pergamenář při práci.",null],[115.67,121.28,"Pergamen se zdokonalil ve městě Pergamon kolem roku sto devadesát před naším letopočtem.",null],[121.82,123.46,"Odtud má svůj název.",null],[124.12,126.9,"Vyráběl se z nevydělané zvířecí kůže.",null],[127.42,130.94,"Z kůže osla, ovce, kozy nebo telete.",null],[131.49,133.8,"Kůže se napnutá sušila a hladila.",null],[134.33,136.62,"Listy pergamenu se svazovaly do knih.",null],[137.25,139.38,"Takové knize říkáme kodex.",null],[139.9,143.16,"Pergamen je pevný a píše se na něj z obou stran.",null],[143.7,146.62,"Dá se dokonce seškrábat a popsat znovu.",null],[147.42,150.17,"Podívej se na obrázek číslo třináct.",13],[150.81,152.65,"Tomu se říká palimpsest.",null],[153.29,158.4,"Je to pergamen, ze kterého někdo seškrábal starý text a napsal nový.",null],[158.92,161.44,"Velká nevýhoda pergamenu byla jeho cena.",null],[161.97,163.27,"Byl velmi drahý.",null],[164.05,164.99,"Teď papír.",null],[165.6,170.1,"Papír je stejnoměrná vrstva vláken, hlavně rostlinného původu.",null],[170.61,175.43,"Vlákna jsou zplstěná, slepená a usušená do tuhé vrstvy.",null],[176.21,179.06,"Podívej se na obrázek číslo čtrnáct.",14],[179.7,180.83,"To je Cchaj Lun.",null],[181.39,182.89,"Čte se caj lun.",null],[183.44,188.14,"Tento čínský úředník vynalezl papír v roce sto pět našeho letopočtu.",null],[188.66,191.78,"Výroba papíru byla v Číně státní tajemství.",null],[192.33,196.27,"V roce sedm set padesát jedna tajemství odhalili Arabové.",null],[196.79,199.75,"Arabové přinesli výrobu papíru do Španělska.",null],[200.29,204.66,"Tam kolem roku tisíc sto padesát vznikla první papírna v Evropě.",null],[205.3,211.37,"V Čechách vznikla první papírna v roce tisíc čtyři sta devadesát devět na Zbraslavi u Prahy.",null],[211.87,216.83,"Ve Velkých Losinách je ruční papírna z roku tisíc pět set devadesát šest.",null],[217.45,219.57,"Vyrábí papír ručně dodnes.",null],[220.34,222.3,"Z čeho se papír vyráběl?",null],[222.85,225.3,"První papír v Číně byl z lýka moruše.",null],[225.81,229.69,"Ve středověku se papír dělal z lněných a bavlněných hadrů.",null],[230.23,234.89,"Dnes se papír vyrábí hlavně z buničiny ze dřeva a ze sběrového papíru.",null],[235.44,237.06,"Platí jednoduché pravidlo.",null],[237.61,240.17,"Krátké vlákno dá jemnější papír.",null],[240.7,243.33,"Dlouhé vlákno dá pevnější papír.",null],[244.13,246.76,"Teď ruční výroba papíru krok za krokem.",null],[247.31,250.11,"Podívej se na obrázek číslo patnáct.",15],[250.75,252.32,"To je příprava vláken.",null],[252.86,256.19,"Lýko se namočí ve vodě a očistí od zbytků kůry.",null],[256.72,259.6,"Pak se vaří v sodném roztoku, aby změklo.",null],[260.12,262.33,"Rozdělí se na jednotlivá vlákna.",null],[262.85,264.52,"Vlákna se roztlučou.",null],[265.31,268.21,"Podívej se na obrázek číslo šestnáct.",16],[268.85,269.97,"To je tvorba listu.",null],[270.51,273.14,"Vlákna a voda dají papírenskou kaši.",null],[273.69,275.63,"Kaše se nabere na síto v rámu.",null],[276.17,280.47,"Voda proteče sítem a vlákna na sítu zůstanou a zplstí se.",null],[281.0,285.95,"Síto se přitlačí na měkkou podložku a vrstva vláken se ze síta odlepí.",null],[286.78,289.66,"Podívej se na obrázek číslo sedmnáct.",17],[290.31,291.45,"To je dokončení.",null],[291.98,294.81,"List se vylisuje, aby z něj odešla voda.",null],[295.34,298.87,"Pak se suší na pevné podložce, aby se nekroutil.",null],[299.67,302.54,"Podívej se na obrázek číslo osmnáct.",18],[303.18,305.12,"Takhle vypadala stará papírna.",null],[305.65,308.75,"Stála u řeky, protože potřebovala hodně vody.",null],[309.28,311.13,"Vodní kolo pohánělo stoupy.",null],[311.68,316.11,"Stoupy jsou těžké dřevěné palice, které tloukly hadry na vlákna.",null],[316.65,318.68,"Později hadry rozemílal holandr.",null],[319.23,322.54,"Holandr je vana, ve které se točí válec s noži.",null],[323.09,325.21,"Čerpač nabíral kaši na síto.",null],[325.74,328.81,"Archy šly do lisu a pak se sušily na půdě papírny.",null],[329.59,330.81,"A teď shrnutí.",null],[331.4,333.31,"Co musí u zkoušky zaznít.",null],[334.22,335.04,"Bod jedna.",null],[335.58,338.44,"Písmo je soustava znaků pro zápis řeči.",null],[338.96,342.03,"Uchovává informace a předává je dál.",null],[342.82,343.55,"Bod dvě.",null],[344.08,353.57,"Vývoj písma: obrázkové písmo, klínové písmo a hieroglyfy, hláskové písmo Féničanů, řecké písmo, latinka.",null],[354.11,358.51,"Kolem roku tisíc čtyři sta padesát vynalezl Gutenberg knihtisk.",null],[359.38,360.1,"Bod tři.",null],[360.64,368.36,"Písmová osnova: akcentová linie, horní dotažnice, střední výška, účaří a dolní dotažnice.",null],[369.13,370.06,"Bod čtyři.",null],[370.58,373.85,"Druh písma, řez písma a písmová rodina.",null],[374.37,376.11,"Serif a stínování.",null],[376.64,380.62,"Antikva má serify a stínování, grotesk je nemá.",null],[381.4,382.07,"Bod pět.",null],[382.75,383.94,"Měření písma.",null],[384.45,387.2,"Didotův systém: bod a cicero.",null],[387.74,391.14,"Systém pica: point, pica a palec.",null],[391.9,392.75,"Bod šest.",null],[393.4,399.12,"Předchůdci papíru: kámen, hliněné destičky, papyrus a pergamen.",null],[399.9,400.83,"Bod sedm.",null],[401.38,404.32,"Papír vynalezl Cchaj Lun v Číně v roce sto pět.",null],[405.0,411.21,"Ruční výroba: vlákna, papírenská kaše, síto, lisování a sušení.",null]],"k":[[0,"Předchůdci papíru – kámen a hlína"],[16,"Papyrus"],[31,"Pergamen"],[47,"Papír a jeho historie"],[68,"Ruční výroba papíru"],[85,"Stará papírna"],[94,"Shrnutí – co musí zaznít"]]}];
-let part=1,lastS=-1,lastSec=-1,autoImg=true;
+const FS=[18,22,27,33,40];
+let part=1,lastK='',autoImg=true,fi=0,C=[[],[]];
 const A=n=>document.getElementById('a'+n),$=id=>document.getElementById(id);
-const sub=$('sub'),list=$('secList');
+const sub=$('sub'),list=$('secList'),top=document.querySelector('.top');
+const total=D[0].k.length+D[1].k.length,gNo=(p,j)=>p===1?j+1:D[0].k.length+j+1;
 function secOf(p,i){const k=D[p-1].k;let r=0;for(let j=0;j<k.length;j++)if(k[j][0]<=i)r=j;return r}
-function total(){return D[0].k.length+D[1].k.length}
-function gNo(p,j){return p===1?j+1:D[0].k.length+j+1}
 let h='';for(const p of [1,2]){h+='<b>Část '+p+'</b>';D[p-1].k.forEach((k,j)=>{h+='<button data-p="'+p+'" data-j="'+j+'">'+gNo(p,j)+'. '+k[1]+'</button>'})}
 list.innerHTML=h;
+/* dlouhé věty rozdělit na kousky, které se vejdou do 3 řádků */
+function chunk(){
+ const fs=FS[fi],w=(sub.clientWidth||Math.min(innerWidth,780))-28,cx=document.createElement('canvas').getContext('2d'),smp='Písmová rodina je jeden druh písma ve všech řezech';
+ cx.font='600 '+fs+'px '+getComputedStyle(sub).fontFamily;const cpl=Math.floor(w/(cx.measureText(smp).width/smp.length)),cap=Math.max(20,Math.floor(cpl*3*0.82));
+ C=D.map(P=>P.s.map(s=>{
+  const t=s[2];if(t.length<=cap)return[[s[0],t]];
+  const n=Math.ceil(t.length/cap),tg=t.length/n,ws=t.split(' '),out=[];let cur='';
+  for(const x of ws){const c=cur?cur+' '+x:x;
+   if(cur&&(c.length>cap||(cur.length>=tg&&out.length<n-1)||(/[,:]$/.test(cur)&&cur.length>=tg*0.7&&out.length<n-1))){out.push(cur);cur=x}else cur=c}
+  out.push(cur);let acc=0;const L=t.length,d=s[1]-s[0];
+  return out.map(o=>{const st=s[0]+d*acc/L;acc+=o.length+1;return[st,o]});
+ }));
+}
 function find(p,t){const s=D[p-1].s;let r=-1;for(let i=0;i<s.length;i++){if(s[i][0]<=t+0.05)r=i;else break}return r}
 function render(force){
- const a=A(part),t=a.currentTime,i=find(part,t);
- if(i===lastS&&!force)return;lastS=i;
- const s=D[part-1].s;
+ const t=A(part).currentTime,i=find(part,t);let c=0;
+ if(i>=0){const cs=C[part-1][i];for(let q=0;q<cs.length;q++)if(cs[q][0]<=t+0.05)c=q}
+ const key=part+'.'+i+'.'+c;if(key===lastK&&!force)return;const newS=!lastK.startsWith(part+'.'+i+'.');lastK=key;
  const j=i<0?0:secOf(part,i);
- $('secNo').textContent='Část '+part+' · oddíl '+gNo(part,j)+' z '+total();
+ $('secNo').textContent='Část '+part+' · oddíl '+gNo(part,j)+' z '+total;
  $('secName').textContent=D[part-1].k[j][1];
  list.querySelectorAll('button').forEach(b=>b.classList.toggle('cur',+b.dataset.p===part&&+b.dataset.j===j));
- if(i>=0){const x=s[i];sub.innerHTML=x[2].replace(/(obrázek číslo \S+?)(?=[.\s])/,'<span class="w">$1</span>');
-  if(x[3]!=null)showImg(x[3]);}
+ if(i<0){sub.textContent='▶ Pusť nahrávku. Tady uvidíš, co se právě říká.';return}
+ const cs=C[part-1][i];
+ sub.innerHTML='<div>'+(c>0?'… ':'')+cs[c][1].replace(/(obrázek číslo (?:dvacet )?\S+?)(?=[.\s]|$)/,'<span class="w">$1</span>')+(c<cs.length-1?' …':'')+'</div>';
+ const inn=sub.firstChild;let z=FS[fi];inn.style.fontSize='';while(inn.offsetHeight>sub.clientHeight-16&&z>14){z-=2;inn.style.fontSize=z+'px'}
+ const img=D[part-1].s[i][3];if(img!=null&&newS)showImg(img);
 }
 function showImg(n){
  document.querySelectorAll('nav a.hot,.card.hot').forEach(e=>e.classList.remove('hot'));
  const l=document.querySelector('nav a[href="#o'+n+'"]'),c=$('o'+n);
- if(l)l.classList.add('hot');if(c){c.classList.add('hot');
-  if(autoImg){const y=c.getBoundingClientRect().top+scrollY-document.querySelector('.top').offsetHeight-8;scrollTo({top:y,behavior:'smooth'})}}
+ if(l)l.classList.add('hot');
+ if(c){c.classList.add('hot');if(autoImg)scrollTo({top:c.getBoundingClientRect().top+scrollY-top.offsetHeight-8,behavior:'smooth'})}
+}
+function layout(){
+ const sh=sub.classList.contains('off')?0:sub.offsetHeight;
+ document.documentElement.style.setProperty('--free',(innerHeight-top.offsetHeight-sh-104)+'px');
+ document.querySelector('main').style.paddingBottom=(sh+20)+'px';
+ document.querySelectorAll('.card').forEach(c=>c.style.scrollMarginTop=(top.offsetHeight+8)+'px');
 }
 function go(p,i,play){
  if(p!==part)showPart(p);
- const a=A(p);a.currentTime=D[p-1].s[i][0]+0.01;lastS=-2;render(true);
+ const a=A(p);a.currentTime=D[p-1].s[i][0]+0.01;lastK='';render(true);
  if(play!==false)a.play();
 }
-function curSec(){const i=Math.max(find(part,A(part).currentTime),0);return secOf(part,i)}
-$('prevS').onclick=()=>{const a=A(part),i=Math.max(find(part,a.currentTime),0),j=secOf(part,i),k=D[part-1].k;
- // jsme-li dál než 3 s od začátku oddílu, vrátí se na jeho začátek
+const cur=()=>Math.max(find(part,A(part).currentTime),0);
+$('prevS').onclick=()=>{const a=A(part),k=D[part-1].k,j=secOf(part,cur());
  if(a.currentTime-D[part-1].s[k[j][0]][0]>3)return go(part,k[j][0],!a.paused);
  if(j>0)go(part,k[j-1][0],!a.paused);else if(part===2)go(1,D[0].k[D[0].k.length-1][0],!a.paused)};
-$('nextS').onclick=()=>{const a=A(part),j=curSec(),k=D[part-1].k;
+$('nextS').onclick=()=>{const a=A(part),k=D[part-1].k,j=secOf(part,cur());
  if(j<k.length-1)go(part,k[j+1][0],!a.paused);else if(part===1)go(2,0,!a.paused)};
-$('secBtn').onclick=()=>list.classList.toggle('on');
-list.onclick=e=>{const b=e.target.closest('button');if(!b)return;list.classList.remove('on');go(+b.dataset.p,D[+b.dataset.p-1].k[+b.dataset.j][0])};
-const FS=[18,22,27,33,40];let fi=0;try{fi=+localStorage.getItem('titulkyVelikost')||0}catch(e){}
-function setFs(i){fi=Math.max(0,Math.min(FS.length-1,i));sub.style.fontSize=FS[fi]+'px';$('fsM').disabled=fi===0;$('fsP').disabled=fi===FS.length-1;
- document.querySelector('.top').classList.toggle('big',fi>=2);try{localStorage.setItem('titulkyVelikost',fi)}catch(e){}}
-$('fsM').onclick=()=>setFs(fi-1);$('fsP').onclick=()=>setFs(fi+1);setFs(fi);
-$('oSub').onclick=function(){this.classList.toggle('on');sub.classList.toggle('off')};
+$('secBtn').onclick=()=>{list.classList.toggle('on');layout()};
+list.onclick=e=>{const b=e.target.closest('button');if(!b)return;list.classList.remove('on');layout();go(+b.dataset.p,D[+b.dataset.p-1].k[+b.dataset.j][0])};
+$('oSub').onclick=function(){this.classList.toggle('on');sub.classList.toggle('off');layout()};
 $('oImg').onclick=function(){autoImg=!autoImg;this.classList.toggle('on',autoImg)};
 $('oRep').onclick=()=>{const i=find(part,A(part).currentTime);if(i>=0)go(part,i)};
+function setFs(i){fi=Math.max(0,Math.min(FS.length-1,i));sub.style.fontSize=FS[fi]+'px';
+ $('fsM').disabled=fi===0;$('fsP').disabled=fi===FS.length-1;top.classList.toggle('big',fi>=2);
+ try{localStorage.setItem('titulkyVelikost',fi)}catch(e){}
+ chunk();lastK='';render(true);layout()}
+$('fsM').onclick=()=>setFs(fi-1);$('fsP').onclick=()=>setFs(fi+1);
 for(const p of [1,2]){const a=A(p);
  a.addEventListener('timeupdate',()=>{if(p===part)render()});
- a.addEventListener('seeked',()=>{if(p===part){lastS=-2;render(true)}});
- a.addEventListener('play',()=>{part=p;lastS=-2;render(true)});}
-const _sp=window.showPart;window.showPart=function(n){_sp(n);part=n;lastS=-2;render(true)};
-function tick(){const a=A(part);if(!a.paused)render();requestAnimationFrame(tick)}tick();
-render(true);sub.textContent='▶ Pusť nahrávku. Tady uvidíš, co se právě říká.';
+ a.addEventListener('seeked',()=>{if(p===part){lastK='';render(true)}});
+ a.addEventListener('play',()=>{part=p;lastK='';render(true)});}
+const _sp=window.showPart;window.showPart=function(n){_sp(n);part=n;lastK='';render(true);layout()};
+addEventListener('resize',()=>{chunk();lastK='';render(true);layout()});
+(function tick(){if(!A(part).paused)render();requestAnimationFrame(tick)})();
+try{fi=+localStorage.getItem('titulkyVelikost')||0}catch(e){}
+setFs(fi);
 })();
+
 </script></body></html>
