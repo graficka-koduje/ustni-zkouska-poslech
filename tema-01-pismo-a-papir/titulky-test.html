@@ -35,6 +35,10 @@ h3{display:inline-block;margin:0 0 0 10px;font-size:21px;vertical-align:middle}
 .opts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .opts button{border:0;border-radius:8px;background:#3a3c42;color:#fff;font-size:13px;font-weight:700;padding:6px 10px;cursor:pointer}
 .opts button.on{background:#00a3e0}
+.opts .fs{display:flex;gap:4px;margin-left:auto}
+.opts .fs button{font-size:16px;font-weight:900;min-width:44px;background:#fff;color:#1b1c1f}
+.opts .fs button:disabled{opacity:.35}
+.top.big h1,.top.big .hint{display:none}
 nav a.hot{background:#e6007e;color:#fff;outline:3px solid #fff}
 .card.hot{outline:4px solid #e6007e}
 </style></head><body>
@@ -45,7 +49,7 @@ nav a.hot{background:#e6007e;color:#fff;outline:3px solid #fff}
 <div class="now"><button id="prevS" aria-label="předchozí oddíl">◀</button><button class="sec" id="secBtn" aria-label="seznam oddílů"><small id="secNo"></small><span id="secName"></span> ▾</button><button id="nextS" aria-label="další oddíl">▶</button></div>
 <div class="secs" id="secList"></div>
 <div class="sub" id="sub">▶ Pusť nahrávku. Tady uvidíš, co se právě říká.</div>
-<div class="opts"><button id="oSub" class="on">💬 Titulky</button><button id="oRep">↺ Zopakuj větu</button><button id="oImg" class="on">🖼 Obrázky samy</button></div>
+<div class="opts"><button id="oSub" class="on">💬 Titulky</button><button id="oRep">↺ Zopakuj větu</button><button id="oImg" class="on">🖼 Obrázky samy</button><span class="fs"><button id="fsM" aria-label="menší titulky">A−</button><button id="fsP" aria-label="větší titulky">A+</button></span></div>
 <nav id="n1"><a href="#o1">1</a><a href="#o2">2</a><a href="#o3">3</a><a href="#o4">4</a><a href="#o5">5</a><a href="#o6">6</a><a href="#o7">7</a></nav><nav id="n2" style="display:none"><a href="#o8">8</a><a href="#o9">9</a><a href="#o10">10</a><a href="#o11">11</a><a href="#o12">12</a><a href="#o13">13</a><a href="#o14">14</a><a href="#o15">15</a><a href="#o16">16</a><a href="#o17">17</a><a href="#o18">18</a></nav></div>
 <main>
 <div class="hint">▶ <b>Pusť nahrávku.</b> Nahoře čteš <b>titulky</b>. Obrázek se ukáže <b>sám</b>. ◀ ▶ = <b>další oddíl</b>.</div>
@@ -229,6 +233,10 @@ $('nextS').onclick=()=>{const a=A(part),j=curSec(),k=D[part-1].k;
  if(j<k.length-1)go(part,k[j+1][0],!a.paused);else if(part===1)go(2,0,!a.paused)};
 $('secBtn').onclick=()=>list.classList.toggle('on');
 list.onclick=e=>{const b=e.target.closest('button');if(!b)return;list.classList.remove('on');go(+b.dataset.p,D[+b.dataset.p-1].k[+b.dataset.j][0])};
+const FS=[18,22,27,33,40];let fi=0;try{fi=+localStorage.getItem('titulkyVelikost')||0}catch(e){}
+function setFs(i){fi=Math.max(0,Math.min(FS.length-1,i));sub.style.fontSize=FS[fi]+'px';$('fsM').disabled=fi===0;$('fsP').disabled=fi===FS.length-1;
+ document.querySelector('.top').classList.toggle('big',fi>=2);try{localStorage.setItem('titulkyVelikost',fi)}catch(e){}}
+$('fsM').onclick=()=>setFs(fi-1);$('fsP').onclick=()=>setFs(fi+1);setFs(fi);
 $('oSub').onclick=function(){this.classList.toggle('on');sub.classList.toggle('off')};
 $('oImg').onclick=function(){autoImg=!autoImg;this.classList.toggle('on',autoImg)};
 $('oRep').onclick=()=>{const i=find(part,A(part).currentTime);if(i>=0)go(part,i)};
