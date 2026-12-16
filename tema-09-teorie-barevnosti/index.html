@@ -43,17 +43,17 @@ h3{display:inline-block;margin:0 0 0 10px;font-size:21px;vertical-align:middle}
 .box img,.box svg.fig{max-height:max(170px,var(--free,80vh))}
 nav a.hot{background:#e6007e;color:#fff;outline:3px solid #fff}
 .card.hot{outline:4px solid #e6007e}
-</style></head><body>
+.secs .x{position:sticky;top:0;z-index:2;background:#1b1c1f;color:#fff;font-weight:800;text-align:center;margin-bottom:4px}.secs .x:hover{background:#e6007e}.opts{flex-wrap:wrap}</style></head><body>
 <div class="top"><a class="back" href="../">← všechna témata</a>
 <h1>🎧 Téma č. 9 · Teorie barevnosti a tisk z plochy</h1>
 <div class="tabs"><button id="b1" class="on" onclick="showPart(1)">Část 1</button><button id="b2" onclick="showPart(2)">Část 2</button></div>
 <audio id="a1" controls preload="metadata" src="cast-1.mp3"></audio><audio id="a2" controls preload="metadata" src="cast-2.mp3" style="display:none"></audio>
 <div class="now"><button id="prevS" aria-label="předchozí oddíl">◀</button><button class="sec" id="secBtn" aria-label="seznam oddílů"><small id="secNo"></small><span id="secName"></span> ▾</button><button id="nextS" aria-label="další oddíl">▶</button></div>
 <div class="secs" id="secList"></div>
-<div class="opts"><button id="oSub" class="on" aria-label="titulky">💬<span class="lbl"> Titulky</span></button><button id="oRep" aria-label="zopakuj větu">↺<span class="lbl"> Znovu</span></button><button id="oImg" class="on" aria-label="obrázky samy">🖼<span class="lbl"> Obrázky</span></button><span class="fs"><button id="fsM" aria-label="menší titulky">A−</button><button id="fsP" aria-label="větší titulky">A+</button></span></div>
+<div class="opts"><button id="oSub" class="on" aria-label="titulky">💬<span class="lbl"> Titulky</span></button><button id="oBack" aria-label="30 sekund zpět">⏪<span class="lbl"> 30 s</span></button><button id="oRep" aria-label="zopakuj větu">↺<span class="lbl"> Znovu</span></button><button id="oImg" class="on" aria-label="obrázky samy">🖼<span class="lbl"> Obrázky</span></button><span class="fs"><button id="fsM" aria-label="menší titulky">A−</button><button id="fsP" aria-label="větší titulky">A+</button></span></div>
 <nav id="n1"><a href="#o1">1</a><a href="#o2">2</a><a href="#o3">3</a><a href="#o4">4</a><a href="#o5">5</a><a href="#o6">6</a><a href="#o7">7</a><a href="#o8">8</a><a href="#o9">9</a><a href="#o10">10</a><a href="#o11">11</a><a href="#o12">12</a></nav><nav id="n2" style="display:none"><a href="#o13">13</a><a href="#o14">14</a><a href="#o15">15</a><a href="#o16">16</a><a href="#o17">17</a><a href="#o18">18</a><a href="#o19">19</a><a href="#o20">20</a><a href="#o21">21</a><a href="#o22">22</a><a href="#o23">23</a></nav></div>
 <main>
-<div class="hint">▶ <b>Pusť nahrávku.</b> Dole čteš <b>titulky</b>. Obrázek se ukáže <b>sám</b>. ◀ ▶ = <b>další oddíl</b>.</div>
+<div class="hint">▶ <b>Pusť nahrávku.</b> Dole čteš <b>titulky</b>. Obrázek se ukáže <b>sám</b>. ◀ ▶ = <b>další oddíl</b>. ⏪ = <b>30 s zpět</b>.</div>
 <div class="part on" id="p1"><section class="card" id="o1"><div class="num">1</div><h3>Viditelné spektrum</h3><div class="box"><svg viewBox="0 0 640 150" aria-label="Viditelné spektrum od 380 do 780 nanometrů" style="fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-dasharray:none;stroke-linecap:butt;stroke-linejoin:miter;fill-opacity:1;stroke-opacity:1;font-family:system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Arial, sans-serif;font-size:17px;font-weight:400;font-style:normal;text-anchor:start;dominant-baseline:auto;letter-spacing:normal;visibility:visible;fill-rule:nonzero;paint-order:normal" class="fig" xmlns="http://www.w3.org/2000/svg">
   <defs style=""><linearGradient id="x9_1_0_spec" x1="0" x2="1" style="">
     <stop offset="0" stop-color="#4b0082" style="stop-color:rgb(75, 0, 130);stop-opacity:1"/><stop offset=".15" stop-color="#3a3aff" style="stop-color:rgb(58, 58, 255);stop-opacity:1"/>
@@ -224,7 +224,7 @@ const sub=$('sub'),list=$('secList'),top=document.querySelector('.top');
 const total=D[0].k.length+D[1].k.length,gNo=(p,j)=>p===1?j+1:D[0].k.length+j+1;
 function secOf(p,i){const k=D[p-1].k;let r=0;for(let j=0;j<k.length;j++)if(k[j][0]<=i)r=j;return r}
 let h='';for(const p of [1,2]){h+='<b>Část '+p+'</b>';D[p-1].k.forEach((k,j)=>{h+='<button data-p="'+p+'" data-j="'+j+'">'+gNo(p,j)+'. '+k[1]+'</button>'})}
-list.innerHTML=h;
+list.innerHTML='<button class="x" data-x="1">✕ Zavřít seznam</button>'+h;
 /* dlouhé věty rozdělit na kousky, které se vejdou do 3 řádků */
 function chunk(){
  const fs=FS[fi],w=(sub.clientWidth||Math.min(innerWidth,780))-28,cx=document.createElement('canvas').getContext('2d'),smp='Písmová rodina je jeden druh písma ve všech řezech';
@@ -277,10 +277,16 @@ $('prevS').onclick=()=>{const a=A(part),k=D[part-1].k,j=secOf(part,cur());
 $('nextS').onclick=()=>{const a=A(part),k=D[part-1].k,j=secOf(part,cur());
  if(j<k.length-1)go(part,k[j+1][0],!a.paused);else if(part===1)go(2,0,!a.paused)};
 $('secBtn').onclick=()=>{list.classList.toggle('on');layout()};
-list.onclick=e=>{const b=e.target.closest('button');if(!b)return;list.classList.remove('on');layout();go(+b.dataset.p,D[+b.dataset.p-1].k[+b.dataset.j][0])};
+document.addEventListener('click',e=>{if(list.classList.contains('on')&&!list.contains(e.target)&&!$('secBtn').contains(e.target)){list.classList.remove('on');layout()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&list.classList.contains('on')){list.classList.remove('on');layout()}});
+list.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){list.classList.remove('on');layout();return}list.classList.remove('on');layout();go(+b.dataset.p,D[+b.dataset.p-1].k[+b.dataset.j][0])};
 $('oSub').onclick=function(){this.classList.toggle('on');sub.classList.toggle('off');layout()};
 $('oImg').onclick=function(){autoImg=!autoImg;this.classList.toggle('on',autoImg)};
 $('oRep').onclick=()=>{const i=find(part,A(part).currentTime);if(i>=0)go(part,i)};
+$('oBack').onclick=()=>{const a=A(part),pl=!a.paused,t=a.currentTime-30;
+ if(t<0&&part===2){a.pause();a.currentTime=0;showPart(1);const b=A(1),j=()=>{b.currentTime=Math.max(0,b.duration+t);lastK='';render(true);if(pl)b.play()};
+  if(b.readyState>=1)j();else b.addEventListener('loadedmetadata',j,{once:true});return}
+ a.currentTime=Math.max(0,t);lastK='';render(true)};
 function setFs(i){fi=Math.max(0,Math.min(FS.length-1,i));sub.style.fontSize=FS[fi]+'px';
  $('fsM').disabled=fi===0;$('fsP').disabled=fi===FS.length-1;top.classList.toggle('big',fi>=2);
  try{localStorage.setItem('titulkyVelikost',fi)}catch(e){}
